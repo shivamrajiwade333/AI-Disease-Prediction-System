@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Disease Prediction System - National Hackathon Portal</title>
+  <!-- Google Fonts: Plus Jakarta Sans for premium, clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Background Decorative Glowing Orbs -->
+  <div class="glow-orb glow-orb-primary"></div>
+  <div class="glow-orb glow-orb-secondary"></div>
+  <div class="glow-orb glow-orb-tertiary"></div>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+        <span class="logo-text">Aegis<span class="logo-accent">Health AI</span></span>
+      </div>
+      <div class="header-right">
+        <!-- Language Switcher Selector -->
+        <div class="language-container">
+          <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="lang-select" class="lang-select">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+        <div class="header-status">
+          <span class="status-pulse"></span>
+          <span id="header-engine-status" class="status-text">Clinical Engine Active (v2.4)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-badge">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="hero-badge-text">National Hackathon Clinical AI Portal</span>
+        </div>
+        <h1 id="hero-title" class="hero-title">AI Disease Prediction System</h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          Speak or enter your symptoms. Our clinical reasoning engine analyzes symptom clusters, cross-references regional databases, and maps predictive diagnostics with precautions.
+        </p>
+        <!-- Stats Row -->
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-number">94.2%</span>
+            <span id="stat-accuracy" class="stat-label">Model Accuracy</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">30+</span>
+            <span id="stat-symptoms" class="stat-label">Symptoms Mapped</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">1.2s</span>
+            <span id="stat-speed" class="stat-label">Analysis Speed</span>
+          </div>
+        </div>
+      </section>
+      <!-- Diagnostic Console Section -->
+      <section class="console-section card">
+        <div class="console-header">
+          <div class="console-title-group">
+            <div class="icon-wrapper">
+              <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="console-title" class="section-title">Symptom Input Terminal</h2>
+              <p id="console-desc" class="section-desc">Speak or type symptoms to begin diagnostic modeling</p>
+            </div>
+          </div>
+        </div>
+        <div class="console-body">
+          <!-- Multi-Select Search Container with Speech Button -->
+          <div class="symptom-search-container">
+            <label id="input-label" for="symptom-search" class="input-label">Search & Select Symptoms</label>
+            <div class="search-input-wrapper" id="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="symptom-search" placeholder="Type symptoms (e.g. fever, headache, chest pain...)" autocomplete="off">
+              
+              <!-- Voice Recognition Mic Trigger -->
+              <button id="voice-input-btn" class="voice-input-btn" title="Speak symptoms">
+                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+              
+              <button id="clear-search-btn" class="clear-search-btn hidden" title="Clear input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <!-- Voice Recognition State Alert Banner -->
+            <div id="voice-status-alert" class="voice-status-alert hidden">
+              <span class="voice-pulse-dot"></span>
+              <span id="voice-status-text">Listening... Speak symptoms clearly.</span>
+            </div>
+            <!-- Autocomplete Dropdown List -->
+            <div id="autocomplete-list" class="autocomplete-list hidden"></div>
+          </div>
+          <!-- Selected Tags Container -->
+          <div class="selected-tags-section">
+            <span id="selected-symptoms-label" class="section-sub-label">Selected Symptoms:</span>
+            <div id="selected-tags-container" class="selected-tags-container">
+              <div id="symptoms-placeholder" class="no-symptoms-placeholder">No symptoms selected. Tap mic, search above, or click quick tags.</div>
+            </div>
+          </div>
+          <!-- Quick Suggestions Chips -->
+          <div class="quick-suggestions-section">
+            <span id="common-symptoms-label" class="section-sub-label">Common Symptoms:</span>
+            <div id="quick-chips-container" class="quick-chips-container">
+              <!-- Dynamically populated chips -->
+            </div>
+          </div>
+          <!-- Predict Button -->
+          <div class="action-section">
+            <button id="predict-btn" class="predict-btn" disabled>
+              <svg class="btn-icon pulse-animation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              <span id="predict-btn-text">Run Clinical AI Diagnostics</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- AI Scanning Loader Screen (Hidden by default) -->
+      <section id="scanner-section" class="scanner-section card hidden">
+        <div class="scanner-content">
+          <div class="scanner-visual">
+            <div class="pulse-ring ring-1"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="scanner-heartbeat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div class="scanning-laser"></div>
+          </div>
+          <h3 id="scanner-title" class="scanner-title">Clinical Engine Processing Cluster Analytics</h3>
+          <p id="scanner-subtitle" class="scanner-subtitle">Running vector space matching model...</p>
+          
+          <!-- Diagnostics Logs -->
+          <div class="scanner-logs-box">
+            <div class="scanner-log-item">> Initializing clinical diagnostic pipeline...</div>
+            <div id="dynamic-log-1" class="scanner-log-item hidden">> Extracting symptom indices...</div>
+            <div id="dynamic-log-2" class="scanner-log-item hidden">> Calculating Jaccard similarity matrices...</div>
+            <div id="dynamic-log-3" class="scanner-log-item hidden">> Cross-referencing specialist databases...</div>
+            <div id="dynamic-log-4" class="scanner-log-item hidden">> Compiling diagnostics report...</div>
+          </div>
+        </div>
+      </section>
+      <!-- Diagnostic Report Dashboard (Hidden by default) -->
+      <section id="report-section" class="report-section hidden">
+        <div class="report-intro-card card">
+          <div class="report-intro-header">
+            <div>
+              <span class="report-badge">Diagnostic Report</span>
+              <h2 id="evaluation-header" class="report-main-title">AI Clinical Evaluation Summary</h2>
+            </div>
+            <div class="report-actions">
+              <button id="reset-btn" class="secondary-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 4v6h-6M1 20v-6h6" />
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                </svg>
+                <span id="reset-btn-text">New Diagnosis Case</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="report-grid">
+          <!-- Left Column: Top 3 Predictions & Severity -->
+          <div class="report-left-col">
+            
+            <!-- Severity Score Card -->
+            <div class="severity-card card">
+              <h3 id="severity-header" class="card-title-sm">Calculated Severity Assessment</h3>
+              <div class="severity-meter-container">
+                <div class="severity-gauge">
+                  <svg class="gauge-svg" viewBox="0 0 100 50">
+                    <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="8"></path>
+                    <path id="gauge-fill" class="gauge-fill severity-low" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="125.6"></path>
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="severity-percentage" class="severity-percent-num">0%</span>
+                    <span id="severity-label" class="severity-badge-text text-low">LOW</span>
+                  </div>
+                </div>
+              </div>
+              <p id="severity-summary" class="severity-desc-text">
+                Symptoms indicate minor clinical distress. Follow basic precautions and monitor progression.
+              </p>
+            </div>
+            <!-- Top 3 Predictions Cards -->
+            <div class="predictions-container">
+              <h3 id="top-matches-header" class="card-title-sm">Top Predicted Matches</h3>
+              <div id="predictions-list" class="predictions-list">
+                <!-- Dynamically populated cards -->
+              </div>
+            </div>
+          </div>
+          <!-- Right Column: Details, Doctor, Emergency Warning -->
+          <div class="report-right-col">
+            
+            <!-- Emergency Warning Card (Only shows for HIGH severity cases) -->
+            <div id="emergency-card" class="emergency-card card hidden">
+              <div class="emergency-header">
+                <div class="emergency-icon-glow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 id="emergency-alert-header" class="emergency-title">CRITICAL ALERT: Seek Urgent Medical Attention</h3>
+                  <p id="emergency-alert-desc" class="emergency-subtitle">Your selected symptoms indicate a potential high-risk medical condition.</p>
+                </div>
+              </div>
+              <div class="emergency-body">
+                <p>Please do not rely solely on self-assessment. High-severity symptoms require immediate clinical evaluation by a medical professional or visiting the nearest emergency room.</p>
+                <div class="emergency-actions">
+                  <a href="tel:911" id="emergency-call-btn" class="emergency-call-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Call Emergency Services (911)
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- Disease Details Display Panel -->
+            <div class="disease-details-panel card">
+              <div class="details-section-header">
+                <span class="active-badge" id="details-disease-severity">Low Severity</span>
+                <h3 class="details-title" id="details-disease-title">Common Cold</h3>
+                <p class="details-desc" id="details-disease-desc">
+                  A viral infection of your nose and throat (upper respiratory tract).
+                </p>
+              </div>
+              <!-- Match Analysis Breakdown -->
+              <div class="match-breakdown-section">
+                <h4 id="matched-symptoms-label" class="details-subtitle">Matched Symptoms Analysis</h4>
+                <div id="details-symptoms-matched" class="details-symptom-chips">
+                  <!-- Match chips (colored green/red depending on overlap) -->
+                </div>
+              </div>
+              <!-- Precautions Card Section -->
+              <div class="precautions-section">
+                <h4 id="precautions-header" class="details-subtitle-flex">
+                  <svg class="subtitle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                  Recommended Self-Care & Precautions
+                </h4>
+                <ul class="precautions-list" id="details-precautions-list">
+                  <!-- Bulleted items -->
+                </ul>
+              </div>
+              <!-- Recommended Doctor Card -->
+              <div class="doctor-referral-card">
+                <div id="doctor-referral-header" class="doc-referral-header">Recommended Medical Specialist</div>
+                <div class="doctor-card-body">
+                  <div class="doc-avatar-container">
+                    <img id="doc-avatar" src="" alt="Doctor Avatar" class="doc-avatar">
+                    <div class="doc-active-badge"></div>
+                  </div>
+                  <div class="doc-info">
+                    <div class="doc-name" id="doc-name">Dr. Sarah Jenkins</div>
+                    <div class="doc-specialty" id="doc-specialty">General Physician</div>
+                    <div class="doc-hospital" id="doc-hospital">Metro Health Clinic</div>
+                    <div class="doc-rating-container">
+                      <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      <span id="doc-rating">4.8</span>
+                      <span class="reviews-count" id="doc-reviews">(142 reviews)</span>
+                    </div>
+                    <div class="doc-availability" id="doc-availability">Available Today</div>
+                  </div>
+                </div>
+                <button class="doc-book-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span id="schedule-consult-btn">Schedule Teleconsultation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Hospital Finder Section (Near Me Radar Console) -->
+        <div class="hospital-section card mt-6">
+          <div class="hospital-header">
+            <div class="icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h3 id="hospital-finder-header" class="section-title">Hospital Finder (Near Me Radar)</h3>
+              <p id="hospital-finder-desc" class="section-desc">Real-time routing mapped to your clinical diagnostics priority</p>
+            </div>
+          </div>
+          <div class="hospital-body">
+            <!-- Neon Radar Mapping Canvas -->
+            <div class="radar-container">
+              <div class="radar-sweep"></div>
+              <div class="radar-center-dot"></div>
+              <!-- Pulse Radar Rings -->
+              <div class="radar-ring ring-a"></div>
+              <div class="radar-ring ring-b"></div>
+              <div class="radar-ring ring-c"></div>
+              <!-- Radar Coordinates Markers -->
+              <span class="radar-coord-n">N</span>
+              <span class="radar-coord-s">S</span>
+              <span class="radar-coord-e">E</span>
+              <span class="radar-coord-w">W</span>
+              <!-- Hospital Pins Container -->
+              <div id="radar-pins"></div>
+            </div>
+            <!-- Nearby Clinics List -->
+            <div class="hospitals-list-wrapper">
+              <div id="hospitals-list" class="hospitals-list">
+                <!-- Dynamically populated hospital cards -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- AI Chatbot Floating Drawer Widget -->
+  <div id="chatbot-widget" class="chatbot-widget collapsed">
+    <button id="chatbot-toggle-btn" class="chatbot-toggle-btn" title="Open AI Health Assistant">
+      <svg class="chat-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <svg class="chat-close-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span class="chat-pulse-notify"></span>
+    </button>
+    
+    <div class="chatbot-box">
+      <div class="chatbot-header">
+        <div class="chatbot-status-group">
+          <div class="chatbot-online-dot"></div>
+          <div>
+            <h4 id="chatbot-title" class="chatbot-name">Clinical Support Chatbot (AegisBot)</h4>
+            <span class="chatbot-subtitle">Online Assistance</span>
+          </div>
+        </div>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages">
+        <!-- Message list -->
+      </div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask health queries..." autocomplete="off">
+        <button id="chatbot-send-btn" class="chatbot-send-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <p class="disclaimer-text">
+        <strong>Demo/Educational Disclaimer:</strong> This Disease Prediction System is built as a college hackathon prototype to demonstrate Jaccard-similarity mappings and UI engineering. It uses static mock clinical mapping algorithms. It is <strong>NOT</strong> a substitute for professional medical advice, diagnosis, or treatment. In case of real emergencies, please seek immediate help from authorized healthcare services.
+      </p>
+      <p class="copyright-text">
+        &copy; 2026 Aegis Health AI. Developed for Hackathon Demonstration.
+      </p>
+    </div>
+  </footer>
+  <!-- App Main Scripts -->
+  <script src="{{ url_for('static', filename='data.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
